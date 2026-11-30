@@ -131,7 +131,18 @@ session_start();
 
 
 			 	
-		}elseif($_REQUEST['adminPass'] = 'resetPass') {  /* reset admin password */ 	
+		}elseif($_REQUEST['adminPass'] == 'changePass') {  /* reset admin password */
+
+			require ($wizGradeDBConnectIndDir);  /* load connection string */
+
+			$resetVal = preg_replace("/[^A-Za-z0-9 ]/", "", $_REQUEST['r']);
+			$resetVal = trim(strip_tags($resetVal));
+			$userMail = preg_replace("/[^A-Za-z0-9@_.]/", "", $_REQUEST['mail']);
+			$userMail = strtolower(trim(strip_tags($userMail)));
+
+			if (($resetVal == '') || ($userMail == '') || (recoveryInfo($conn, $userMail, $resetVal) == '')) {
+				echo $userNavPageError; exit;
+			}
       
 
 			$new_pass = strip_tags($_REQUEST['password']);

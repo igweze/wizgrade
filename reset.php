@@ -193,6 +193,8 @@ IGWEZE;
 
 
 				<input type="hidden" name="adminPass" value="changePass" />
+				<input type="hidden" name="r" value="<?php echo htmlspecialchars($resetVal, ENT_QUOTES); ?>" />
+				<input type="hidden" name="mail" value="<?php echo htmlspecialchars($userMail, ENT_QUOTES); ?>" />
 				<button class="btn btn-lg btn-login btn-block" id="resetPassword" type="submit" > <i class="fa fa-unlock"></i> 
 				Reset</button> 
 			 
